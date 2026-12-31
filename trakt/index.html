@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Returning to BannerTV</title>
+<style>
+:root { color-scheme: light dark; --bg:#ffffff; --fg:#151a24; --quiet:#5a6272; --link:#1a5fd0; --line:#e3e6ec; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1017; --fg:#e8ebf2; --quiet:#9aa3b5; --link:#77a8ff; --line:#232a37; } }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; }
+main { max-width:42rem; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+h1 { font-size:1.9rem; line-height:1.2; margin:0 0 1.5rem; }
+h2 { font-size:1.2rem; margin:2.25rem 0 .5rem; padding-top:1.25rem; border-top:1px solid var(--line); }
+ul { padding-left:1.25rem; } li { margin:.35rem 0; }
+a { color:var(--link); overflow-wrap:anywhere; }
+footer { margin-top:2.5rem; color:var(--quiet); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<h1>Returning to BannerTV</h1>
+<p>If BannerTV doesn't open by itself, use this link.</p>
+<p><a id="open" href="bannertv://auth/trakt">Open BannerTV</a></p>
+<script>
+  // Trakt comes back here; hand the answer to the app. The destination is fixed.
+  var target = "bannertv://auth/trakt" + window.location.search;
+  document.getElementById("open").href = target;
+  if (window.location.search) window.location.replace(target);
+</script>
+</main>
+</body>
+</html>
